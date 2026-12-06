@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c32">
+    <meta name="description" content="مجموعة أذكار المسلم اليومية بصوت مسموع من وِرد | Wird.">
+    <title>الأذكار | وِرد - Wird</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://www.hisnmuslim.com">
+    <link rel="stylesheet" href="style.css">
+    <script src="adhkar.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="وِرد Wird - القرآن الكريم">
+            <img class="brand-logo" src="logo.svg" alt="">
+            <span><strong>وِرد</strong><small>Wird · القرآن الكريم</small></span>
+        </a>
+        <p class="top-note">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p>
+        <nav class="top-actions" aria-label="روابط الموقع">
+            <a class="account-link" href="index.html">المصحف</a>
+            <a class="account-link" href="tasmee.html">التسميع</a>
+        </nav>
+    </header>
+
+    <main class="adhkar-shell">
+        <section class="tasmee-intro">
+            <p class="eyebrow">وِرد | Wird</p>
+            <h1>حصن المسلم · الأذكار</h1>
+            <p>أذكار متنوعة من كتاب حصن المسلم؛ اختر بابًا، اقرأ الذكر أو استمع إلى تسجيله، وسجّل عدد مرات قراءتك.</p>
+        </section>
+
+        <section class="adhkar-toolbar" aria-label="البحث والتصنيف">
+            <label class="search-box" for="adhkar-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="adhkar-search" type="search" placeholder="ابحث في الأذكار" autocomplete="off" disabled>
+            </label>
+            <label class="adhkar-category-label" for="adhkar-category">باب الذكر
+                <select id="adhkar-category" disabled>
+                    <option>جارٍ تحميل الأبواب…</option>
+                </select>
+            </label>
+        </section>
+
+        <p class="adhkar-status" id="adhkar-status" role="status" aria-live="polite">جارٍ تحميل أبواب الأذكار…</p>
+        <section class="adhkar-list" id="adhkar-list" aria-live="polite"></section>
+
+        <section class="adhkar-player-card" id="adhkar-player-card" hidden>
+            <div>
+                <p class="eyebrow">التشغيل الصوتي</p>
+                <p id="adhkar-now-playing">اختر ذكرًا للاستماع</p>
+            </div>
+            <audio id="adhkar-audio" controls preload="none" aria-label="تشغيل الذكر"></audio>
+        </section>
+
+        <p class="adhkar-source">النصوص والتسجيلات الصوتية من واجهة حصن المسلم؛ يلزم الاتصال بالإنترنت لتحميلها. اضغط تشغيل للاستماع إلى الذكر.</p>
+    </main>
+
+    <footer class="footer">اللهم أعنّا على ذكرك وشكرك وحسن عبادتك</footer>
+</body>
+</html>

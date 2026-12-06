@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c32">
+    <meta name="description" content="صفحة التسميع في وِرد | Wird، راجع حفظك للقرآن آيةً آية.">
+    <title>التسميع | وِرد - Wird</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://api.alquran.cloud">
+    <link rel="preconnect" href="https://cdn.islamic.network" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="tasmee.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="وِرد Wird - القرآن الكريم">
+            <img class="brand-logo" src="logo.svg" alt="">
+            <span><strong>وِرد</strong><small>Wird · القرآن الكريم</small></span>
+        </a>
+        <p class="top-note">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
+        <nav class="top-actions" aria-label="روابط الموقع">
+            <a class="account-link" href="adhkar.html">الأذكار</a>
+            <a class="account-link" href="index.html">المصحف</a>
+            <a class="account-link" href="account.html">حسابي</a>
+        </nav>
+    </header>
+
+    <main class="tasmee-shell">
+        <section class="tasmee-intro">
+            <p class="eyebrow">وِرد | Wird</p>
+            <h1>مساحة التسميع</h1>
+            <p>اختر سورة وآية، ثم اقرأها بصوتك. ستُلوَّن الكلمات الصحيحة بالأخضر، وإذا أخطأت ستسمع تنبيهًا وصوت الآية الصحيحة.</p>
+        </section>
+
+        <section class="tasmee-card" aria-label="إعداد التسميع">
+            <div class="tasmee-fields">
+                <label for="tasmee-surah">السورة
+                    <select id="tasmee-surah" disabled>
+                        <option>جارٍ تحميل السور…</option>
+                    </select>
+                </label>
+                <label for="tasmee-ayah">رقم الآية
+                    <select id="tasmee-ayah" disabled>
+                        <option>—</option>
+                    </select>
+                </label>
+                <label for="tasmee-reciter">القارئ للتصحيح
+                    <select id="tasmee-reciter">
+                        <option value="ar.alafasy">مشاري العفاسي</option>
+                        <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
+                        <option value="ar.abdulsamad">عبد الباسط عبد الصمد (مجود)</option>
+                        <option value="ar.abdullahbasfar">عبد الله بصفر</option>
+                        <option value="ar.ahmedajamy">أحمد العجمي</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="tasmee-verse-card">
+                <p class="eyebrow" id="tasmee-reference">اختر سورة وآية للبدء</p>
+                <p class="tasmee-verse" id="tasmee-verse" aria-live="polite">جارٍ تحميل القرآن الكريم…</p>
+                <p class="memorization-status" id="tasmee-status" role="status" aria-live="polite"></p>
+                <audio class="correction-audio" id="tasmee-audio" controls preload="none" hidden aria-label="صوت الآية الصحيحة"></audio>
+            </div>
+
+            <div class="tasmee-actions">
+                <button class="tasmee-nav-button" id="tasmee-previous" type="button" disabled>الآية السابقة</button>
+                <button class="memorization-button" id="tasmee-start" type="button" disabled>ابدأ التسميع</button>
+                <button class="tasmee-nav-button" id="tasmee-next" type="button" disabled>الآية التالية</button>
+            </div>
+            <button class="tasmee-listen-button" id="tasmee-listen" type="button" disabled>استمع إلى الآية</button>
+        </section>
+
+        <p class="tasmee-privacy">يحتاج التسميع إلى إذن الميكروفون وموقع آمن (HTTPS أو localhost). لا يحفظ وِرد التسجيل، وقد يعالج مزوّد المتصفح الصوت للتعرّف على الكلام. تختلف دقة التعرّف حسب الجهاز وطريقة القراءة.</p>
+    </main>
+    <footer class="footer">اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا</footer>
+</body>
+</html>

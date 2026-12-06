@@ -1,0 +1,130 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta name="description" content="موقع وِرد لقراءة وتدبر القرآن الكريم آية آية، مع التلاوات الصوتية والتفاسير الميسرة.">
+    <meta name="google-site-verification" content="fH97oLLvt6ZJfNC061O22qdjvjb1rUqtTJRUICYS8sQ" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123c32">
+    <meta name="description" content="وِرد | Wird، تطبيق لقراءة القرآن الكريم والاستماع للتلاوات والاطلاع على التفاسير.">
+    <title>القرآن الكريم |ويب</title>
+    <link rel="manifest" href="app.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://api.alquran.cloud">
+    <link rel="preconnect" href="https://cdn.islamic.network" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script src="data/quran.js" defer></script>
+    <script src="quran.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="progress-sync.js" defer></script>
+    <script src="pwa-install.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="وِرد Wird - القرآن الكريم">
+            <img class="brand-logo" src="logo.svg" alt="">
+            <span><strong>ويب</strong><small>القران الكريم</small></span>
+        </a>
+        <p class="top-note">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
+        <nav class="top-actions" aria-label="روابط الحساب">
+            <a class="account-link" href="adhkar.html">الأذكار</a>
+            <a class="account-link" href="tasmee.html">التسميع</a>
+            <button class="saved-toggle" id="saved-toggle" type="button">
+                <span aria-hidden="true">☆</span> محفوظاتي <b id="saved-count">٠</b>
+            </button>
+        </nav>
+    </header>
+
+    <main class="app-shell">
+        <section class="intro">
+            <div>
+                <p class="eyebrow">مصحفك بين يديك</p>
+                <h1>اقرأ بتدبّر، آيةً آية</h1>
+                <p class="intro-copy">جميع سور القرآن الكريم وآياته، مع متابعة موضع القراءة وحفظ الآيات التي تريد الرجوع إليها.</p>
+               
+            </div>
+            <div class="intro-ornament" aria-hidden="true">﷽</div>
+        </section>
+
+        <div class="reader-layout">
+            <aside class="surah-panel" aria-label="قائمة السور">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">الفهرس</p>
+                        <h2>سور القرآن</h2>
+                    </div>
+                    <span class="surah-total" id="surah-total">١١٤ سورة</span>
+                </div>
+                <label class="search-box" for="surah-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="surah-search" type="search" placeholder="ابحث عن سورة" autocomplete="off">
+                </label>
+                <div class="surah-list" id="surah-list" role="listbox" aria-label="اختر سورة">
+                    <p class="muted-message">جارٍ تحميل فهرس السور…</p>
+                </div>
+            </aside>
+
+            <section class="reading-panel" aria-label="قراءة القرآن">
+                <div class="reading-toolbar">
+                    <div class="reading-position" id="reading-position">موضع القراءة: —</div>
+                    <div class="text-controls" aria-label="حجم الخط">
+                        <button id="font-smaller" type="button" aria-label="تصغير الخط">−</button>
+                        <span>حجم الخط</span>
+                        <button id="font-larger" type="button" aria-label="تكبير الخط">+</button>
+                    </div>
+                </div>
+
+                <div id="status-message" class="status-message" role="status" aria-live="polite">
+                    جارٍ تجهيز المصحف من الملفات المحلية…
+                </div>
+
+                <div class="surah-heading" id="surah-heading" hidden>
+                    <p class="eyebrow">القرآن الكريم</p>
+                    <h2 id="current-surah-name"></h2>
+                    <p id="current-surah-details" class="surah-details"></p>
+                    <div class="recitation-tools">
+                        <label for="reciter-select">القارئ</label>
+                        <select id="reciter-select" aria-label="اختر القارئ">
+                            <option value="ar.alafasy-surah">مشاري العفاسي</option>
+                            <option value="ar.abdulbasitmurattal-surah">عبد الباسط عبد الصمد (مرتل)</option>
+                            <option value="ar.abdulbasitmujawwad">عبد الباسط عبد الصمد (مجود)</option>
+                            <option value="ar.abdullahbasfar-surah">عبد الله بصفر</option>
+                            <option value="ar.ahmedalajmi">أحمد العجمي</option>
+                        </select>
+                        <audio id="recitation-audio" controls preload="metadata" aria-label="تشغيل السورة كاملة" hidden></audio>
+                        <p id="audio-status" class="audio-status" role="status" aria-live="polite"></p>
+                    </div>
+                    <div class="surah-rule"><span>۞</span></div>
+                </div>
+
+                <div class="basmala" id="basmala" hidden>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+                <div class="verse-tools" id="verse-tools" hidden>
+                    <label class="search-box verse-search" for="verse-search">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="verse-search" type="search" placeholder="ابحث في آيات السورة الحالية" autocomplete="off">
+                    </label>
+                    <label class="tafsir-select-label" for="tafsir-select">التفسير
+                        <select id="tafsir-select" aria-label="اختر كتاب التفسير">
+                            <option value="ar.muyassar">التفسير الميسر</option>
+                            <option value="ar.jalalayn">تفسير الجلالين</option>
+                            <option value="ar.baghawi">تفسير البغوي</option>
+                            <option value="ar.qurtubi">تفسير القرطبي</option>
+                            <option value="ar.waseet">التفسير الوسيط</option>
+                        </select>
+                    </label>
+                    <button class="clear-search" id="clear-search" type="button" hidden>مسح البحث</button>
+                </div>
+                <div class="verses" id="verses" aria-live="polite"></div>
+                <div class="chapter-navigation" id="chapter-navigation" hidden>
+                    <button id="previous-surah" type="button">→ السورة السابقة</button>
+                    <button id="next-surah" type="button">السورة التالية ←</button>
+                </div>
+                <p class="source-note">نص القرآن والتفسير الميسر (من AlQuran Cloud) محفوظان ضمن ملفات الموقع ويعملان دون إنترنت. التفاسير الأخرى والتلاوات الصوتية تحتاج إلى اتصال بالإنترنت.</p>
+            </section>
+        </div>
+    </main>
+    <footer class="footer">اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا</footer>
+</body>
+</html>

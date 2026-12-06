@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">شعار وِرد للقرآن الكريم</title>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#205747"/>
+      <stop offset="1" stop-color="#0d3028"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4dfa5"/>
+      <stop offset="1" stop-color="#c49a51"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="61" fill="url(#ground)" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="64" cy="64" r="53" fill="none" stroke="#e4cc91" stroke-opacity=".48" stroke-width="1.5"/>
+  <path d="M64 22 70 39 87 31 82 49 101 50 87 64 101 78 82 79 87 97 70 89 64 106 58 89 41 97 46 79 27 78 41 64 27 50 46 49 41 31 58 39Z"
+        fill="none" stroke="url(#gold)" stroke-linejoin="round" stroke-width="2.3"/>
+  <circle cx="64" cy="64" r="28" fill="#123c32" stroke="#e4cc91" stroke-width="1.2"/>
+  <text x="64" y="75" fill="#f4dfa5" font-family="serif" font-size="34" text-anchor="middle">وِرد</text>
+</svg>
